@@ -21,7 +21,7 @@ router.get("/", async(req, res)=>{
         res.json(names);
 
     }catch(error){ res.status(500).json({ 
-        error: err.message});
+        error: error.message});
     }
 });
 
