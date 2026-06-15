@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import axios from "axios";
 
+const API = import.meta.env.VITE_API_URL;
+
 function NameManager() {
     const [ name, setName ] = useState("");
     const [ names, setNames ] = useState([]);
 
     const fetchNames = async () =>{
         const res = await axios.get(
-            "http://localhost:5000/api/names"
+            `${API}/api/names`
         );
         setNames(res.data);
     };
@@ -16,7 +18,7 @@ function NameManager() {
         if(!name.trim()) return;
 
         await axios.post(
-            "http://localhost:5000/api/names",
+            `${API}/api/names`,
             {name}
         );
         setName("");
